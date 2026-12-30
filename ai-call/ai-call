@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+PYTHON="${AI_CALL_PYTHON:-$(command -v python3 || echo /usr/bin/python3)}"
+exec "$PYTHON" -E -s "${AI_CALL_HOME:-$HOME/.local/share/ai-call}/ai_call.py" "$@"

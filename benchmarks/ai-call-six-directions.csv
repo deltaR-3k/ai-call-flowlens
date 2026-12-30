@@ -1,0 +1,15 @@
+caller,target,job,pool_id,worker_pid,sequence,session_id,response,requested_job,job_id_match
+agy,codex,agy-codex-1,8b89d50a2e13514c,88711,1,01a2a214-c328-7023-b75a-d5ed143ddde2,match,agy-codex-1,True
+agy,codex,agy-codex-2,8b89d50a2e13514c,88711,2,01a2a215-0c3f-7d62-9496-a59b8001724e,match,agy-codex-2,True
+agy,claude,agy-claude-1,1ab4c4a01d47ae3c,89404,1,025c2d81-3802-4a2d-8524-a1eb428f1b78,match,agy-claude-1,True
+agy,claude,agy-claude-2,1ab4c4a01d47ae3c,89404,2,16dd85a2-c582-4851-9a4e-3ebaedf4b54c,match,agy-claude-2,True
+claude,codex,claude-codex-1,8b89d50a2e13514c,88711,3,01a2a215-b9a2-7820-b39a-6e735cfcb501,match,claude-codex-1,True
+claude,codex,claude-codex-2,8b89d50a2e13514c,88711,4,01a2a215-cefb-7721-bdfe-159188ee259a,match,claude-codex-2,True
+claude,agy,claude-agy-1,6d652bc4300ccf3a,88735,1,81460ac8-aeab-4a82-a393-ebeebd3e9d6c,match,claude-agy-1,True
+claude,agy,claude-agy-2,6d652bc4300ccf3a,88735,2,fd40b75b-7897-4415-8366-16077802c097,match,claude-agy-2,True
+codex,claude,codex-claaude-1,1ab4c4a01d47ae3c,89404,3,6ded431c-46be-465e-b625-58529df41bda,match,codex-claude-1,False
+codex,claude,codex-claude-2,1ab4c4a01d47ae3c,89404,4,88bbc6bd-76f5-460d-8a9c-f396dc8ac744,match,codex-claude-2,True
+codex,agy,codex-agy-1,6d652bc4300ccf3a,88735,3,98d73ee7-996a-4b0a-b478-8edfcbd6b24b,match,codex-agy-1,True
+codex,agy,codex-agy-2,6d652bc4300ccf3a,88735,4,d17ec4e6-c253-47b2-b8b3-4ca042d168b2,match,codex-agy-2,True
+codex,claude,codex-claude-1,f7758e184502c012,92088,1,42dbbe04-41b0-4c00-ae38-006d90771914,match-jsonl-retest,codex-claude-1,True
+codex,claude,codex-claude-2,f7758e184502c012,92088,2,df0a2f1a-531b-4ef5-b497-ae28b9f41a50,match-jsonl-retest,codex-claude-2,True

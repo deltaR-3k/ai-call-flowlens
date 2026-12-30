@@ -1,0 +1,7 @@
+caller,target,job,pool_id,worker_pid,sequence,session_id,response,requested_job,job_id_match
+agy,agy,agy-agy-1,04917a219a3f49f9,8787,1,75e696e9-6513-456e-8b42-775bb52068bb,match,agy-agy-1,True
+agy,agy,agy-agy-2,04917a219a3f49f9,8787,2,fba71eec-199d-446b-94aa-460ffc977a9f,match,agy-agy-2,True
+claude,claude,claude-claude-1,04de023193cdaaad,9178,1,fdf1da7c-9870-459a-a614-d1b8a08d078c,match,claude-claude-1,True
+claude,claude,claude-claude-2,04de023193cdaaad,9178,2,5bfbe04d-1c8e-4e9e-89c6-20f710bb39ac,match,claude-claude-2,True
+codex,codex,codex-codex-1,15d909df17be3dca,8648,1,01a2a21e-1b28-7033-9283-dfb152bfbc26,match,codex-codex-1,True
+codex,codex,codex-codex-2,15d909df17be3dca,8648,2,01a2a21e-3fe5-7a53-8404-80f7eaa31b9c,match,codex-codex-2,True

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# macOS & build artifacts
+.DS_Store
+flowlens/FlowLens.app/
+flowlens/FlowLens.iconset/
+flowlens/FlowLens.icns
+flowlens/test-data/
+flowlens/*.log
+flowlens/screen*.png
+
+# Local runtime state & backups
+*.sock
+*.lock
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env

@@ -1,0 +1,274 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<style>
+:root{color-scheme:light;--ink:#181a20;--muted:#666a76;--base:#f3f4f7;--fg:#ffffffcf;--rule:#1a335913;--grid:#e3e7ec;--tint:#0072dc;--pale:#097af212;--up:#138653;--warm:#bf4909;--shadow:0 1px 4px #2a3f5e09,0 7px 24px #3b4e7605;--seg:#79798417;--thumb:white;--solid:#fff;--ring:#ffffffdb}
+:root.dark{color-scheme:dark;--ink:#f3f4f7;--muted:#a9adb9;--base:#1b1d23;--fg:#282b32d6;--rule:#ffffff14;--grid:#ffffff1a;--tint:#62b4ff;--pale:#459fff26;--up:#5ad998;--warm:#ffaa79;--shadow:0 4px 15px #0001;--seg:#13151a9c;--thumb:#52555d;--solid:#292c33;--ring:#ffffff14}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 3% -20%,#84bfff20,transparent 50%),radial-gradient(ellipse at 98% 0%,#aca0ff15,transparent 53%),var(--base);opacity:.82}
+button,select{font:inherit;cursor:pointer;background:transparent;color:inherit;border:0;padding:0;transition:color .15s,background .15s}
+button:focus-visible{outline:2px solid var(--tint)}button:hover{color:var(--tint)}
+main{padding:13px 25px 21px;max-width:1560px;margin:auto}
+.row,.split,.labels,.segments,.person,.right,.links,.way,.state{display:flex;align-items:center;gap:9px}
+.split{justify-content:space-between}.right{justify-content:flex-end}
+h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:-.5px;font-weight:660}h2{font-size:15px;font-weight:620}small,.muted,.hint{font-size:12px;color:var(--muted);font-weight:400;line-height:1.5}
+.head{padding:15px 19px 12px;min-height:49px}#headline{margin:2px 4px 16px}
+#fresh{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#22b477;display:inline-block;box-shadow:0 0 0 4px #25ac7414}
+.dot.idle{background:#92969e;box-shadow:none}
+#filterTag,.capsule{border:1px solid var(--rule);border-radius:100px;background:var(--fg);padding:5px 11px;color:var(--tint);font-size:12px;font-weight:500}
+#headline .row{gap:13px}
+.numbers{display:grid;grid-template-columns:0.94fr 1fr 1.25fr 1fr .85fr;padding:1px 0 17px}
+.metric small{white-space:nowrap}
+.partial{color:var(--warm);font-size:10.5px;font-weight:500}
+.metric .big.long{font-size:clamp(26px,3.1vw,39px)}
+#records tr.daySum{background:var(--pale);color:var(--tint);font-weight:600}
+@media(max-width:1050px){.numbers .metric:not(:first-child){padding:0 13px}}
+.metric{padding:0 22px;display:flex;flex-direction:column;gap:4px}
+.metric+.metric{border-left:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.metric:first-child{padding-left:5px}
+.big{font-size:clamp(34px,3.6vw,46px);font-weight:600;letter-spacing:-1.6px;line-height:1.05;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+.metric small{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:480}
+.metric svg{width:15px;height:15px;stroke:var(--muted)}
+.metric:first-child .big,.metric:first-child small{color:var(--tint)}
+.metric:first-child svg{stroke:var(--tint)}
+.grid{display:grid;grid-template-columns:minmax(0,1.59fr) minmax(355px,1fr);gap:16px}
+.panel{background:var(--fg);border:1px solid var(--ring);border-radius:21px;min-width:0;overflow:hidden;box-shadow:var(--shadow)}
+.segments{background:var(--seg);padding:3px;border-radius:30px;gap:0}
+.segments button{font-size:11.5px;min-width:60px;text-align:center;padding:4px 10px;border-radius:30px;color:var(--muted);font-weight:540}
+.segments button.sel{background:var(--thumb);color:var(--ink);box-shadow:0 1px 4px #0a1e3c1a}
+#plot{height:176px;margin:0 17px 15px 13px;position:relative}
+#plot svg{width:100%;height:100%;display:block;overflow:visible}
+#tip{z-index:3;position:absolute;background:var(--solid);border:1px solid var(--rule);font-size:12px;line-height:1.8;pointer-events:none;padding:9px 13px;border-radius:14px;min-width:145px;box-shadow:0 6px 24px #14274425}
+#tip b{float:right;margin-left:10px}
+#legend{display:none}
+.grid .panel{height:249px}
+.service{padding:5px 11px}
+.service button,.service .columns{display:grid;width:100%;grid-template-columns:minmax(121px,1.65fr) .62fr .86fr 1fr;align-items:center;text-align:right;padding:0 10px}
+.service button{height:46px;border-radius:13px;font-size:14px}
+.service button:hover,.service button.sel{background:var(--pale);color:var(--ink)}
+.service button.sel{color:var(--tint)}
+.service .columns{font-size:12px;color:var(--muted);height:47px}
+.service button>span:last-child{font-size:13px;font-weight:560}.service button b{font-size:15px;font-weight:610}.service button>span:nth-last-child(2){color:var(--muted);font-size:13px}
+.person{gap:10px;text-align:left;font-weight:550;font-size:13px;white-space:nowrap}
+.person i{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.brand{display:inline-block;flex:none;width:23px;height:23px;background:var(--image) center / contain no-repeat}
+.brand.b0{--image:var(--app0)}.brand.b1{--image:var(--app1)}.brand.b2{--image:var(--app2)}.brand.b3{--image:var(--app3)}
+.dark .brand.b3{--image:var(--app4,var(--app3))}
+.service .brand,.service .misc{width:35px;height:35px;margin:0 -2px}
+.person .misc{display:grid;place-items:center;color:var(--muted);flex:none}
+.person .misc svg{width:18px;height:18px}
+.service .misc svg{width:23px;height:23px}
+td .person,th .person,.way .person{gap:5px}
+th.num .person{justify-content:flex-end;font-size:12px;color:var(--muted)}
+.way .brand{width:21px;height:21px}
+@media(max-width:1040px){.way{gap:5px}#records td,#records th{padding-inline:9px}.service .person{gap:6px}}
+.way{gap:9px;font-weight:550}.way svg{stroke:var(--muted)}
+.link{color:var(--tint);font-size:12.5px;font-weight:470}
+.lower{margin-top:16px}
+.lower .head{padding:16px 20px 13px}
+.scroll{overflow:auto;max-height:calc(100vh - 170px)}
+#poolScroll{max-height:clamp(155px,calc(100vh - 472px),460px)}
+table{width:100%;border-spacing:0;font-size:13px;white-space:nowrap;text-align:left}
+td,th{padding:11px 15px;border-bottom:1px solid var(--rule)}
+td.num,th.num{text-align:right}
+th{font-weight:490;color:var(--muted);font-size:11.5px;background:var(--solid);position:sticky;top:0;z-index:1;padding-top:7px;padding-bottom:7px}
+td:first-child,th:first-child{padding-left:21px}td:last-child,th:last-child{padding-right:21px}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--rule)}
+tr.pick{cursor:pointer}tr.pick:hover{background:var(--pale)}
+td b,td strong{font-weight:610}.mono{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.badge{color:var(--up);font-weight:520;font-size:12px}.warn{color:var(--warm)}
+.hint{margin:0 20px 14px}.empty{padding:26px 15px;color:var(--muted);text-align:center;line-height:1.75}
+#banner{background:#f7a14622;color:var(--warm);font-size:13px;border-radius:13px;margin-bottom:14px;padding:11px 16px}
+#detail .scroll{min-height:150px}.textcut{max-width:226px;overflow:hidden;text-overflow:ellipsis}
+#bottom{font-size:11.5px;color:var(--muted);margin:13px 5px 0}
+#bottom .link{font-size:11.5px}
+#poolTable .num strong{font-size:15px}
+.state{font-size:12px;gap:7px}.state .dot{width:6px;height:6px}
+select{max-width:190px;border:1px solid var(--rule);padding:5px 9px;border-radius:8px;background:var(--solid)}
+dialog{background:var(--solid);color:var(--ink);border:1px solid var(--ring);border-radius:22px;padding:24px;max-width:510px;box-shadow:0 22px 70px #162a3340}
+dialog::backdrop{background:#0f1c2d3d;backdrop-filter:blur(5px)}dialog p{line-height:1.7;margin-top:13px;font-size:13px}dialog button{float:right;font-size:18px}
+[hidden]{display:none!important}
+@media(max-width:990px){main{padding:12px 18px}.grid{gap:13px}.metric{padding:0 16px}td,th{padding-left:10px;padding-right:10px}}
+@media(max-height:675px){.grid .panel{height:222px}#plot{height:149px}#plot svg{transform:scaleY(.84);transform-origin:top;height:176px}.service button{height:40px}.big{font-size:32px}.numbers{padding-bottom:12px}.lower{margin-top:12px}#headline{margin-bottom:12px}}
+</style></head><body>
+<main>
+<div id="banner" hidden></div>
+<section class="split" id="headline"><div class="row"><h1 id="viewTitle">AI 代理连接</h1><button id="filterTag" onclick="select(-1)" hidden></button></div><div class="row"><small id="clock"></small><div id="fresh">正在采集…</div></div></section>
+<div id="overview">
+<div id="stats" class="numbers"></div>
+<div class="grid">
+<section class="panel">
+<div class="head split"><h2 id="chartTitle">每小时新增</h2><div class="segments" id="period"></div></div>
+<div id="legend"></div><div id="plot"><svg></svg><div id="tip" hidden></div></div>
+</section>
+<section class="panel service" id="services"></section>
+</div>
+<section class="panel lower"><div class="head split"><div class="row"><h2>共享服务</h2><small id="poolCount"></small></div><button class="link" onclick="go(1)">调用记录　›</button></div>
+<div class="scroll" id="poolScroll"><div id="poolTable"></div></div></section>
+<div class="split" id="bottom"><span id="match"></span><button class="link" onclick="view='proc';go(2)">进程明细　›</button></div>
+</div>
+<section id="detail" class="panel" hidden><div class="split head"><div id="ops" class="row"></div><select id="servicePick" onchange="filter=+this.value;peer=0;render()"></select></div><div class="scroll" id="records"></div></section>
+</main>
+<dialog id="help"><button onclick="$('help').close()">×</button><h2>统计口径</h2>
+<p><b>当前连接</b>　每 2 秒读取一次 Clash 活跃会话。仅统计走代理的 AI 目标，排除直连、拒绝及内部流量。按域名或规则集分类，含网页端和客户端。</p>
+<p><b>本小时新增</b>　按 Mac 本地自然小时累计 Clash 代理路由记录。跨小时的长连接只计一次，重连另计。日志缺失会少计，不能直接等同于公网握手、请求数或账单。</p>
+<p><b>24 小时累计</b>　按分钟滚动，包含当前分钟及此前 1,439 分钟。自然小时图从整点开始，两者的起点可能不同。标注「部分」时，日志起点晚于统计窗口起点，或当前日志不可用。悬停查看时间范围。</p>
+<p><b>共享服务</b>　仅计与 ai-call 工作进程匹配的活动连接。批次按提交进程计，本小时完成数按本小时开始并收到成功回执的任务计。并发设置取自本次命令的 --jobs，多次提交分开显示。模型名、目录和参数唯一匹配时显示调用方。共享连接无法精确分摊到单个任务。</p>
+<p><b>调用</b>　ai-call 返回的 PID 可验证执行方。进程树仅表示启动或托管关系。未匹配到进程的连接仍按服务归类。</p>
+<p>数据在本机保留约 24 小时。暂停只冻结画面。关闭窗口保留菜单栏，⌘Q 退出。导出不含域名、提示词或回答。</p></dialog>
+<script>
+const $=id=>document.getElementById(id),names=['GPT','Claude','Antigravity','其他 AI'],colors=['#0088ee','#ed8953','#8a6eea','#94a3b8'],titles=['AI 代理连接','调用记录','连接明细','小时统计']
+function applyAppearance(dark){document.documentElement.classList.toggle('dark',dark)}
+applyAppearance(matchMedia('(prefers-color-scheme: dark)').matches)
+const art=window.localArtwork||[]
+art.forEach((url,i)=>{if(url)document.documentElement.style.setProperty('--app'+i,'url("'+url+'")')})
+let peer=0,view='conn'
+function helpDialog(){if(!$('help').open)$('help').showModal();else $('help').close()}
+function freeze(state){paused=state;if(!paused)D=latest;render()}
+function go(i){tab=i;chosen='all';peer=0;$('records').scrollTop=0;render();window.webkit?.messageHandlers.ui.postMessage(i)}
+function select(g){filter=filter===g?-1:g;peer=0;chosen='all';render()}
+function segment(s,i,fn){return s.map((x,k)=>'<button class="'+(k===i?'sel':'')+'" onclick="'+fn+'('+k+')">'+x+'</button>').join('')}
+function period(i){mode=i;hover=null;render()}
+function svg(path,w=18){return '<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'}
+const paths=['M4 13h4l3-9 4 16 2-9h4','M4 20V12M9 20V5M15 20V9M20 20V3','M5 3H19Q21 3 21 5V9Q21 11 19 11H5Q3 11 3 9V5Q3 3 5 3M5 13H19Q21 13 21 15V19Q21 21 19 21H5Q3 21 3 19V15Q3 13 5 13M7 7h1m-1 10h1','M4 6h14l-3-3m3 3-3 3M20 18H6l3 3m-3-3 3-3','M3 11a9 9 0 1 1 2.4 7.2M3 5v6h6M12 7v5l3.5 2']
+function brand(i){
+ if(i===4&&!art[i])i=0
+ return i!==3&&art[i]?'<span aria-hidden="true" class="brand b'+(i===4?3:i)+'"></span>':'<span aria-hidden="true" class="misc">'+svg('M9 3Q9 12 2 12Q9 12 9 21Q9 12 16 12Q9 12 9 3M18 2V8M15 5H21M19 16V20M17 18H21')+'</span>'
+}
+function person(i,n=names[i]){return '<span class="person">'+brand(i)+esc(n)+'</span>'}
+function short(e){let i={ChatGPT:0,GPT:0,Claude:1,Antigravity:2,Codex:4}[e];return i===undefined?esc(e):person(i,e)}
+function arrow(a,b){return '<span class="way">'+short(a)+svg('M3 12H21M15 6l6 6-6 6',15)+short(b)+'</span>'}
+const esc=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
+let latest,D,tab=0,mode=0,filter=-1,paused=false,chosen='all',plotdata=[],hover=null
+const fmt=n=>Number(n).toLocaleString('en-US'),clock=(t,s=false)=>new Date(t*1000).toTimeString().slice(0,s?8:5),date=t=>{let d=new Date(t*1000);return (d.getMonth()+1)+'/'+d.getDate()+' '+clock(t)},size=n=>n<1024?n+' B':(n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB')
+const total=a=>a.reduce((x,y)=>x+y,0),pass=g=>filter<0||filter==g
+function table(h,rows,n=[]){
+ let line=(r,t)=>'<tr>'+r.map((v,i)=>'<'+t+' class="'+(n.includes(i)?'num':'')+'">'+v+'</'+t+'>').join('')+'</tr>'
+ return '<table><thead>'+line(h,'th')+'</thead><tbody>'+rows.map(r=>line(r,'td')).join('')+'</tbody></table>'+(rows.length?'':'<div class="empty">当前筛选范围内暂无记录</div>')
+}
+function paint(){
+ if(!D||tab)return
+ $('period').innerHTML=segment(['24 小时','本小时','实时'],mode,'period')
+ $('chartTitle').textContent=['每小时新增','每分钟新增','当前活跃 · 5 分钟'][mode]
+ $('legend').innerHTML=names.map((n,i)=>pass(i)?'<span><i style="background:'+colors[i]+'"></i>'+n+'</span>':'').join('')
+ let data=mode==0?[...D.hours].reverse():mode==1?D.mins:D.live
+ let W=$('plot').clientWidth,H=176,L=46,R=12,B=150,T=10,w=W-L-R
+ let values=data.map(r=>r.slice(1).map((x,i)=>pass(i)?x:0)),max=Math.max(4,...values.map(total)),pow=10**Math.max(0,Math.floor(Math.log10(max/4))),scale=Math.ceil(max/4/pow)*pow*4
+ if(mode==2)scale=Math.max(4,Math.ceil(Math.max(...values.flat())/4)*4)
+ let s='',label=(x,y,t,a='middle')=>'<text font-size="10.5" fill="var(--muted)" x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+t+'</text>'
+ for(let j=0;j<=4;j++){let y=B-(B-T)*j/4;s+='<path d="M'+L+' '+y+'H'+(W-R)+'" stroke="var(--grid)" stroke-dasharray="'+(j?'3 3':'none')+'"/>'+label(L-7,y+4,fmt(scale*j/4),'end')}
+ let step=w/(data.length||1)
+ if(mode!==2){
+ data.forEach((r,i)=>{
+ let x=L+step*(i+.5),y=B,bw=Math.min(29,step*.68)
+ if(mode==1&&r[0]>D.t)return; if(D.oldest&&r[0]+(mode===0?3600:60)<=D.oldest){s+=label(x,B-5,'·');return}
+ if(r[0]<=D.t&&D.t<r[0]+(mode===0?3600:60))s+='<rect x="'+(x-step/2)+'" y="3" width="'+step+'" height="'+(B-2)+'" fill="var(--pale)" rx="1"/>'
+ const height=(B-T)*total(values[i])/scale
+ if(!height)return
+ const radius=Math.min(1,bw*.15,height*.18)
+ // Clip the whole stack once, leaving the base and internal seams square.
+ s+='<clipPath id="bar'+i+'"><rect x="'+(x-bw/2)+'" y="'+(B-height)+'" width="'+bw+'" height="'+(height+radius)+'" rx="'+radius+'"/></clipPath><g clip-path="url(#bar'+i+')">'
+ values[i].forEach((v,k)=>{if(!v)return;let h=(B-T)*v/scale;y-=h;s+='<rect class="fill" x="'+(x-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" fill="'+colors[k]+'"/>'})
+ s+='</g>' 
+ })
+ for(let i=0;i<data.length;i++)if(i%(mode?10:4)==0||(!mode&&i==23))s+=label(L+step*(i+.5),B+19,clock(data[i][0]))
+ }else{
+ for(let j=0;j<=5;j++)s+=label(L+w*j/5,B+19,clock(D.t-300+j*60),j==5?'end':j==0?'start':'middle')
+ for(let k=0;k<4;k++){if(!pass(k))continue;let path='',last=0
+ data.forEach((r,i)=>{let x=L+(r[0]-D.t+300)*w/300,y=B-values[i][k]*(B-T)/scale;path+=(r[0]-last>6?'M':'L')+x+','+y;last=r[0];if(i==data.length-1)s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+colors[k]+'"/>'})
+ s+='<path d="'+path+'" fill="none" stroke="'+colors[k]+'" stroke-width="2"/>'}
+ }
+ $('plot').firstElementChild.innerHTML=s;plotdata=data;tooltip()
+}
+function tooltip(){
+ let box=$('tip');box.hidden=true;if(hover===null||!plotdata.length)return
+ let w=$('plot').clientWidth-58,k=(hover-46)/w;if(k<0||k>1)return
+ let r=mode==2?plotdata.reduce((a,b)=>Math.abs(a[0]-D.t+300-k*300)<Math.abs(b[0]-D.t+300-k*300)?a:b):plotdata[Math.min(plotdata.length-1,Math.floor(k*plotdata.length))]
+ if(!r||r[0]>D.t||mode==2&&Math.abs(r[0]-D.t+300-k*300)>5)return
+ box.hidden=false;box.style.top='0px';box.style.left=(k>.58?hover-162:hover+10)+'px'
+ if(mode!==2&&D.oldest&&r[0]+(mode===0?3600:60)<=D.oldest){box.innerHTML=date(r[0])+'<br>无日志覆盖';return}box.innerHTML=(mode==2?clock(r[0],true):date(r[0]))+'<b>'+fmt(total(r.slice(1).filter((_,i)=>pass(i))))+'</b>'+names.map((n,i)=>pass(i)?'<div>'+n+'<b>'+fmt(r[i+1])+'</b></div>':'').join('')
+}
+$('plot').onmousemove=e=>{hover=e.clientX-$('plot').getBoundingClientRect().left;tooltip()}
+$('plot').onmouseleave=()=>{hover=null;tooltip()}
+window.onresize=paint
+function duration(s){s=Math.max(0,s);return s>=3600?Math.floor(s/3600)+'h '+Math.floor(s%3600/60)+'m':s>=60?Math.floor(s/60)+'m '+s%60+'s':s+'s'}
+const edgeOK=e=>filter<0||[e.src,e.dst].some(n=>n.startsWith(['Codex','Claude','Antigravity','其他 AI'][filter]))
+const poolList=()=>D.procs.filter(p=>p.server&&pass(p.g)).sort((a,b)=>Number(!!b.clients.length)-Number(!!a.clients.length)||b.active-a.active)
+const metric=(i,label,value,title)=>'<div class="metric" title="'+title+'"><small>'+svg(paths[i])+label+'</small><div class="big">'+value+'</div></div>'
+function choosePID(id){view='conn';go(2);peer=id;render()}
+function pools(){
+ const all=poolList(),n=all.length
+ $('poolCount').textContent=n?n+' 个进程':''
+ $('poolTable').innerHTML=n?table(['执行服务','模型','发起方','并发设置','工作 PID','本小时完成','连接'],all.map(r=>{
+ let ids=r.clients,from=[...new Set(ids.map(c=>c.src))].join('、')
+ let ctl=ids.length?'<span class="state" title="'+ids.map(c=>esc(c.src)+' · PID '+c.sp).join(' / ')+'"><i class="dot"></i>'+short(from)+'</span>':'<small title="无可匹配的提交进程，可能在等待复用">等待复用</small>'
+ return [person(r.g===0&&r.server==='App Server'?4:r.g,r.server),'<b>'+esc(r.model)+'</b> <small>'+esc(r.effort)+'</small>',ctl,ids.length?ids.map(c=>c.jobs||'自动').join(' + '):'—','<span class="mono">'+r.pid+'</span>',fmt(r.completed||0),D.online?'<strong>'+r.active+'</strong>':'—']
+ }),[3,4,5,6]):'<div class="empty">当前没有匹配的 ai-call 服务</div>'
+ document.querySelectorAll('#poolTable tbody tr').forEach((v,i)=>{v.className='pick';v.title='查看此进程的连接';v.onclick=()=>choosePID(all[i].pid)})
+}
+function dayInfo(){
+ const start=Math.floor(D.t/60)*60-1439*60, oldest=D.oldest
+ const partial=!D.log||!oldest||oldest>start
+ const range=date(start)+' – '+date(D.t)
+ const note=oldest>start?' · 日志始于 '+date(oldest):''
+ return {value:D.log?fmt(total(D.dayTotals.filter((_,i)=>pass(i)))):'—',
+         label:'24 小时累计'+(partial?' <span class="partial">部分</span>':''),
+         title:range+' · 按分钟滚动'+note}
+}
+function home(){
+ const day=dayInfo()
+ let conn=D.conns.filter(v=>pass(v[0])),share=conn.filter(c=>poolList().some(p=>p.pid===c[1])).length
+ let current=conn.length,hourN=total(D.hours[0].slice(1).filter((_,i)=>pass(i))),unmatched=conn.filter(c=>!c[1]).length
+ let calls=new Set(D.edges.filter(e=>e.client&&(filter<0||e.dst==['Codex','Claude','Antigravity','其他 AI'][filter])).map(e=>e.client)).size
+ $('stats').innerHTML=metric(0,'当前连接',D.online?fmt(current):'—','当前走代理的 AI 会话')+metric(1,'本小时新增',D.log?fmt(hourN):'—','本地整点后新增的 AI 代理记录')+metric(4,day.label,day.value,day.title)+metric(2,'共享服务连接',D.online?fmt(share):'—','当前连接中匹配到 ai-call 工作进程的部分')+metric(3,'进行中批次',fmt(calls),'当前提交端进程数，每个批次可含多条任务')
+ document.querySelectorAll('#stats .big').forEach(el=>el.classList.toggle('long',el.textContent.length>7))
+ $('services').innerHTML='<div class="columns"><h2 style="text-align:left;color:var(--ink)">服务</h2><span>当前</span><span>本小时</span><span title="'+day.title+'">24 小时</span></div>'+names.map((n,g)=>'<button class="'+(filter==g?'sel':'')+'" onclick="select('+g+')" title="'+['OpenAI · ChatGPT · Codex','Anthropic · Claude','Google AI · Gemini · Antigravity','其他明确的 AI 规则集'][g]+'">'+person(g,n)+'<b>'+(D.online?fmt(D.totals[g]):'—')+'</b><span>'+(D.log?fmt(D.hours[0][g+1]):'—')+'</span><span title="'+day.title+'">'+(D.log?fmt(D.dayTotals[g]):'—')+'</span></button>').join('')
+ $('match').textContent=D.online?'已匹配进程 '+(current-unmatched)+' / '+current+'　·　仅 AI 代理':'Clash 暂不可用'
+ paint();pools()
+}
+function switchDetail(i){peer=0;if(tab==1)chosen=['all','ai-call','native','host'][i];else view=i?'proc':'conn';$('records').scrollTop=0;detail()}
+function detail(){
+ let html='',ops='',list
+ if(tab==1){
+ let kinds=['all','ai-call','native','host']
+ ops='<div class="segments">'+segment(['全部','ai-call','启动','宿主'],kinds.indexOf(chosen),'switchDetail')+'</div>'
+ list=[...D.edges.filter(e=>e.kind!='应用托管'),...D.history,...D.edges.filter(e=>e.kind=='应用托管')].filter(includes=>edgeOK(includes)).filter(e=>chosen==='all'||(chosen==='ai-call'?e.kind==chosen:chosen=='host'?e.kind=='应用托管':['进程树','调用进程'].includes(e.kind)))
+ html=table(['开始','调用路径','模型','来源','执行 PID','状态','耗时'],list.map(e=>[date(e.start)+':'+clock(e.start,true).slice(-2),'<div title="发起 PID '+e.sp+'">'+arrow(e.src,e.dst)+'</div>','<div class="textcut" title="'+esc(e.model)+'">'+esc(e.model||'—')+'</div>',esc(e.kind),'<span class="mono" title="'+(e.wp?'进程记录或回执':'按服务匹配')+'">'+(e.wp||e.poolPid||'—')+'</span>','<span class="badge '+(['失败','熔断','未见回执'].includes(e.state)?'warn':'')+'">'+esc(e.state)+'</span>',duration((e.end||D.t)-e.start)]),[4,6])
+ }else if(tab==2){
+ ops='<div class="segments">'+segment(['会话','进程'],view=='proc'?1:0,'switchDetail')+'</div>'+(peer?'<button class="capsule" onclick="peer=0;detail()">PID '+peer+'　×</button>':'')
+ list=D.conns.filter(c=>pass(c[0])&&(!peer||peer==c[1]))
+ if(view=='proc'){
+ let bypid={}
+ for(const [g,pid,host,,port,u,d] of list){
+ let key=g+':'+pid
+ if(!bypid[key])bypid[key]={g,pid,r:D.procs.find(p=>p.pid===pid),up:0,down:0,n:0}
+ let p=bypid[key];p.up+=u;p.down+=d;p.n++}
+ html=table(['服务','进程','类型','PID','连接','上传','下载'],Object.values(bypid).sort((a,b)=>b.n-a.n).map(p=>[person(p.g),p.r?esc(p.r.name):'未匹配',esc(p.r?.server||p.r?.role||'—'),p.pid||'—','<b>'+p.n+'</b>',size(p.up),size(p.down)]),[3,4,5,6])
+ }else html=table(['服务','目标域名','协议','源端口','PID','持续','上传','下载'],list.map(([g,pid,h,net,port,u,d,t])=>[person(g),'<div class="textcut mono" title="'+esc(h)+'">'+esc(h)+'</div>',esc(net),port,pid||'—',t?duration(D.t-t):'—',size(u),size(d)]),[3,4,5,6,7])
+ }else{
+ ops='<span class="muted">近 24 个自然小时 · 新增代理连接</span>'
+ const day=dayInfo()
+ let groups=[0,1,2,3].filter(pass)
+ const summary=['<span title="'+day.title+'">'+day.label+'</span>',...groups.map(g=>D.log?fmt(D.dayTotals[g]):'—'),day.value]
+ html=table(['本地时段',...groups.map(g=>person(g)),'合计'],[summary,...D.hours.map((r,i)=>[date(r[0])+' – '+clock(r[0]+3600)+(i===0?'　<span class="badge">当前</span>':''),...groups.map(g=>D.oldest&&r[0]+3600<=D.oldest?'—':fmt(r[g+1])),'<b>'+(D.oldest&&r[0]+3600<=D.oldest?'—':fmt(total(groups.map(g=>r[g+1]))))+'</b>'])],[1,2,3,4,5])
+ }
+ $('ops').innerHTML=ops;$('records').innerHTML=html
+ if(tab===3)$('records').querySelector('tbody tr').className='daySum'
+ if(document.activeElement!==$('servicePick'))$('servicePick').value=filter
+}
+function render(){
+ if(!D)return
+ $('viewTitle').textContent=titles[tab]
+ $('filterTag').hidden=filter<0
+ $('filterTag').textContent=(names[filter]||'')+'　×'
+ $('clock').textContent=clock(D.hours[0][0])+' – '+clock(D.hours[0][0]+3600)
+ $('fresh').innerHTML='<i class="dot '+(paused||!D.online?'idle':'')+'"></i>'+(paused?'暂停':D.online?'实时':'断开')+' '+clock(D.t,true)
+ $('fresh').title=D.logSource?'日志来源 · '+D.logSource:''
+ $('banner').hidden=D.online&&D.log
+ $('banner').textContent=!D.online?'正在重新连接 Clash，当前连接数不可用。':'近 15 分钟未读到新的路由日志，小时累计可能不完整。'
+ $('overview').hidden=tab!==0;$('detail').hidden=!tab
+ if(tab)detail();else home()
+}
+function ingest(v){if(v.fault){$('banner').hidden=false;$('banner').textContent='采集异常 · '+v.fault+' · 保留上次画面';return}latest=v;if(!paused){D=v;render()}}
+$('servicePick').innerHTML=['全部服务',...names].map((n,i)=>'<option value="'+(i-1)+'">'+n+'</option>').join('')
+</script></body></html>

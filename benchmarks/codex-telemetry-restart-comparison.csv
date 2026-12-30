@@ -1,0 +1,4 @@
+stage,start_time,end_time_excl,desktop_worker_pid,desktop_chatgpt_proxy_tcp,small_download_lt_5kb,codex_analytics_responses_machine,unattributed_pid_machine,all_machine_chatgpt_proxy_tcp
+before_setting,2026-12-25T10:55:01-10:00,2026-12-25T10:56:01-10:00,29991,53,52,46,12,172
+20s_after_setting_before_restart,2026-12-25T10:56:21-10:00,2026-12-25T10:57:21-10:00,29991,55,55,49,0,70
+after_restart,2026-12-25T11:06:20-10:00,2026-12-25T11:07:20-10:00,690,4,1,0,7,68

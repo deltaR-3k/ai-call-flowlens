@@ -1,0 +1,9 @@
+target,model,variant,run,jobs,peak,sessions,correct,matched_proxy_tcp,seconds,primary_domain,primary_domain_tcp
+codex,gpt-6.1-terra low,separate,A1,10,5,10,10,291,35.145,chatgpt.com,261
+codex,gpt-6.1-terra low,reused,B1,10,5,10,10,88,12.02,chatgpt.com,83
+codex,gpt-6.1-terra low,reused,B2,10,5,10,10,81,13.283,chatgpt.com,77
+codex,gpt-6.1-terra low,separate,A2,10,5,10,10,283,31.088,chatgpt.com,253
+claude,haiku,separate,AC,10,5,10,10,76,8.939,api.anthropic.com,66
+claude,haiku,reused,BC,10,5,10,10,35,5.464,api.anthropic.com,30
+agy,gemini-4-neon-low,separate,AG,10,5,10,10,110,26.415,daily-cloudcode-pa.googleapis.com,40
+agy,gemini-4-neon-low,reused,BG,10,5,10,10,20,16.742,daily-cloudcode-pa.googleapis.com,15

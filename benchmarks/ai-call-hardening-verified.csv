@@ -1,0 +1,11 @@
+provider,model,task,pool_id,worker_pid,thread_id,sequence,observed_peak,exact_match
+codex,gpt-6.1-terra,1a86f2,405f3e7f62b75ac0,34279,01a2a2c6-5ea8-7ca1-9617-2c46bbab00d8,2,5,True
+codex,gpt-6.1-terra,98b5a7,405f3e7f62b75ac0,34279,01a2a2c6-5ea8-7ca1-9617-2c54544edf76,3,5,True
+codex,gpt-6.1-terra,e663b7,405f3e7f62b75ac0,34279,01a2a2c6-5ea8-7ca1-9617-2c6f2dd090e0,4,5,True
+codex,gpt-6.1-terra,7e528c,405f3e7f62b75ac0,34279,01a2a2c6-5ea8-7ca1-9617-2ca8dee8df39,5,5,True
+codex,gpt-6.1-terra,5b699f,405f3e7f62b75ac0,34279,01a2a2c6-5ea8-7ca1-9617-2c92e64e0b9b,1,5,True
+codex,gpt-6.1-terra,3eb124,405f3e7f62b75ac0,34279,01a2a2c6-8086-7240-b7a7-1b230e100e98,6,5,True
+claude,haiku,482052,9b49fb0c800cca62,34976,25a82743-c0d9-4b04-82b6-c6c12f285070,1,1,True
+claude,haiku,076de6,9b49fb0c800cca62,34976,bbe123c3-4a73-423a-b90a-b4323673d953,2,1,True
+agy,gemini-4-neon-low,dbf6ee,e8a65c0e36b0987d,35162,f867b798-4f44-4b0e-b683-fd2a6c91994f,1,1,True
+agy,gemini-4-neon-low,40d531,e8a65c0e36b0987d,35162,b8c025d5-33d4-463b-b2db-28a710d8a3c7,2,1,True
