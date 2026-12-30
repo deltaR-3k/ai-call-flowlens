@@ -7,6 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-green.svg)](ai-call/ai_call.py)
 [![macOS Swift 5](https://img.shields.io/badge/FlowLens-macOS%20Native-orange.svg)](flowlens/)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-1f2328.svg)](https://linux.do)
 
 ---
 
@@ -212,6 +213,10 @@ open ~/Applications/FlowLens.app
 ## 安全与隐私边界
 
 详见 [`SECURITY.md`](SECURITY.md)：零网络监听端口、`0700`/`0600` 私有本机套接字、零提示词与密钥记录。`ai-call` 提供的是**会话上下文隔离**，不能替代操作系统级文件隔离。
+
+## 社区
+
+本项目认可并致谢 [LINUX DO](https://linux.do) 社区，欢迎在 [LINUX DO](https://linux.do) 或 GitHub Issues 交流使用体验与改进建议。
 
 ## 开源协议
 

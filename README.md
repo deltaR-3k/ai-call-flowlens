@@ -7,6 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9+-green.svg)](ai-call/ai_call.py)
 [![macOS Swift 5](https://img.shields.io/badge/FlowLens-macOS%20Native-orange.svg)](flowlens/)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-1f2328.svg)](https://linux.do)
 
 ---
 
@@ -242,6 +243,10 @@ ai-call-flowlens/
 ## Security & Privacy
 
 See [`SECURITY.md`](SECURITY.md). In short: zero network listeners, `0700`/`0600` private Unix sockets, zero prompt/response/secret logging, and `ai-call` provides **context isolation**, not OS/filesystem sandboxing.
+
+## Community
+
+This project is shared with and recognizes the [LINUX DO](https://linux.do) community — welcome to discuss, report issues, and share feedback there or via GitHub Issues.
 
 ## License
 
